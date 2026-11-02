@@ -1,34 +1,27 @@
-// For format details, see https://aka.ms/devcontainer.json. For config options, see the
-// README at: https://github.com/devcontainers/templates/tree/main/src/javascript-node
 {
   "name": "Latex for ModernCV",
   // Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-  // "image": "qmcgaw/latexdevcontainer:latest", // doesn't work with Texlive 2025
-  // "image": "skrallex/latexdevcontainer", // doesn't work on Apple silicon // https://github.com/qdm12/latexdevcontainer/pull/66
   // "image": "kjarosh/latex:2025.1-medium", // compiles correctly but can't run latexindent for code formatting
-  "image": "kjarosh/latex:2025.1-full", // required for latexindent -> fairly large image
-
+  // "image": "kjarosh/latex:2025.1-full", // required for latexindent -> fairly large image
+  "image": "qmcgaw/latexdevcontainer:latest-full",
   // Features to add to the dev container. More info: https://containers.dev/features.
   "features": {
-    // bash
-    "ghcr.io/devcontainers/features/common-utils:latest": {
-      "installBash": true
-    },
-    // git
-    "ghcr.io/devcontainers/features/git:latest": {},
-    // perl -> needed for latexindent
-    "ghcr.io/haukex/devcontainer-features/perl:1": {}
+    // // bash
+    // "ghcr.io/devcontainers/features/common-utils:latest": {
+    //   "installBash": true
+    // },
+    // // git
+    // "ghcr.io/devcontainers/features/git:latest": {},
+    // // perl -> needed for latexindent
+    // "ghcr.io/haukex/devcontainer-features/perl:1": {}
   },
-
   // Use 'forwardPorts' to make a list of ports inside the container available locally.
   // "forwardPorts": [3000],
-
   // Use 'postCreateCommand' to run commands after the container is created.
   // academicons doesn't work with pdflatex
   // pgf -> tikz
   // YAML::Tiny File::HomeDir -> needed for latexindent
-  "postCreateCommand": "tlmgr update --self && cpanm --notest YAML::Tiny File::HomeDir && tlmgr install moderncv fontawesome5 pgf multirow arydshln luatexbase academicons enumitem supertabular titlesec sectsty csquotes marvosym parskip helvetic babel-german latexindent",
-
+  // "postCreateCommand": "tlmgr update --self && cpanm --notest YAML::Tiny File::HomeDir && tlmgr install moderncv fontawesome5 pgf multirow arydshln luatexbase academicons enumitem supertabular titlesec sectsty csquotes marvosym parskip helvetic babel-german latexindent collection-latexextra",
   // Configure tool-specific properties.
   "customizations": {
     "vscode": {
@@ -38,6 +31,7 @@
         "editor.stickyScroll.enabled": true,
         "editor.formatOnSave": true,
         "editor.formatOnSaveMode": "file",
+        "editor.wordWrap": "on",
         // terminal
         "terminal.integrated.defaultProfile.linux": "zsh",
         // latex (https://github.com/qdm12/latexdevcontainer/blob/master/.devcontainer/devcontainer.json)
@@ -107,7 +101,6 @@
       ]
     }
   }
-
   // Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
   // "remoteUser": "root"
 }
