@@ -1,27 +1,16 @@
 {
-  "name": "Latex for ModernCV",
-  // Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-  // "image": "kjarosh/latex:2025.1-medium", // compiles correctly but can't run latexindent for code formatting
-  // "image": "kjarosh/latex:2025.1-full", // required for latexindent -> fairly large image
-  "image": "qmcgaw/latexdevcontainer:latest-full",
+  "name": "Latex",
+  "image": "qmcgaw/latexdevcontainer:latest-full", // about 2.4 GB
   // Features to add to the dev container. More info: https://containers.dev/features.
-  "features": {
-    // // bash
-    // "ghcr.io/devcontainers/features/common-utils:latest": {
-    //   "installBash": true
-    // },
-    // // git
-    // "ghcr.io/devcontainers/features/git:latest": {},
-    // // perl -> needed for latexindent
-    // "ghcr.io/haukex/devcontainer-features/perl:1": {}
-  },
+  "features": {},
   // Use 'forwardPorts' to make a list of ports inside the container available locally.
   // "forwardPorts": [3000],
   // Use 'postCreateCommand' to run commands after the container is created.
-  // academicons doesn't work with pdflatex
-  // pgf -> tikz
-  // YAML::Tiny File::HomeDir -> needed for latexindent
-  // "postCreateCommand": "tlmgr update --self && cpanm --notest YAML::Tiny File::HomeDir && tlmgr install moderncv fontawesome5 pgf multirow arydshln luatexbase academicons enumitem supertabular titlesec sectsty csquotes marvosym parskip helvetic babel-german latexindent collection-latexextra",
+  // "postCreateCommand": ",
+  // keep font cache across container rebuilds to avoid regenerating it every time the container is rebuilt -> first built after generating the container is still slow
+  "mounts": [
+    "source=latex-font-cache,target=/usr/local/texlive/2026/texmf-var/luatex-cache,type=volume"
+  ],
   // Configure tool-specific properties.
   "customizations": {
     "vscode": {
@@ -41,7 +30,7 @@
         "latex-workshop.linting.chktex.enabled": true,
         "latex-workshop.linting.chktex.exec.path": "chktex",
         "latex-workshop.latex.clean.subfolder.enabled": true,
-        "latex-workshop.latex.autoClean.run": "onBuilt",
+        "latex-workshop.latex.autoClean.run": "never",
         "latex-workshop.formatting.latex": "latexindent",
         "latex-workshop.formatting.latexindent.path": "latexindent",
         "latex-workshop.formatting.latexindent.args": [
@@ -50,44 +39,8 @@
           "%TMPFILE%",
           "-y=defaultIndent: '%INDENT%'"
         ],
-        // https://www.joelotz.com/blog/2022/enabling-different-latex-compilers-in-vs-code.html
-        "latex-workshop.latex.tools": [
-          {
-            "name": "lualatex",
-            "command": "lualatex",
-            "args": [
-              "-shell-escape",
-              "-synctex=1",
-              "-interaction=nonstopmode",
-              "-file-line-error",
-              "-output-directory=%OUTDIR%",
-              "%DOC%"
-            ],
-            "env": {}
-          },
-          {
-            "name": "pdflatex",
-            "command": "pdflatex",
-            "args": [
-              "-synctex=1",
-              "-interaction=nonstopmode",
-              "-file-line-error",
-              "-output-directory=%OUTDIR%",
-              "%DOC%"
-            ],
-            "env": {}
-          }
-        ],
-        "latex-workshop.latex.recipes": [
-          {
-            "name": "build with lualatex",
-            "tools": ["lualatex"]
-          },
-          {
-            "name": "build with pdflatex",
-            "tools": ["pdflatex"]
-          }
-        ]
+        // https://my1396.github.io/Econ-Study/2024/08/12/Latex-Workshop.html#:~:text=default%20recipe%20to-,use,-You%20can%20change
+        "latex-workshop.latex.recipe.default": "latexmk (lualatex)"
       },
       "extensions": [
         "ban.spellright",
