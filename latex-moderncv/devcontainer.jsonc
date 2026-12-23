@@ -3,6 +3,9 @@
   "image": "qmcgaw/latexdevcontainer:latest-full", // about 2.4 GB
   // Features to add to the dev container. More info: https://containers.dev/features.
   "features": {},
+  "containerEnv": {
+    "TZ": "Europe/Berlin" // falls back to UTC if tzdata is not installed in the image
+  },
   // Use 'forwardPorts' to make a list of ports inside the container available locally.
   // "forwardPorts": [3000],
   // Use 'postCreateCommand' to run commands after the container is created.
